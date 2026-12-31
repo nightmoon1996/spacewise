@@ -1,30 +1,21 @@
 # Spacewise
 
-Shows what is taking space on a Windows 11 PC, explains it in plain words, and removes only what you tick and confirm. No administrator rights, no network, no telemetry. It never asks you to close your apps.
+See what is taking space on a Windows 11 PC, and remove only what you tick and confirm.
 
-**Before you use it**
+[![Latest release](https://img.shields.io/github/v/release/nightmoon1996/spacewise?include_prereleases)](https://github.com/nightmoon1996/spacewise/releases)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+![Platform: Windows 11](https://img.shields.io/badge/platform-Windows%2011-0078D4)
+[![Rust 1.96+](https://img.shields.io/badge/rust-1.96%2B-orange)](Cargo.toml)
 
-- This is an early version. It has been tested on throwaway files, but it has not yet cleaned real data.
-- Some cleanup is permanent and cannot be undone (see [How removal works](#how-removal-works)). Read the confirmation screen, and keep a backup of anything you cannot lose.
-- It comes with no warranty (see [LICENSE](LICENSE)).
-- Windows only.
+![Spacewise showing the biggest items in a made-up demo folder](docs/screenshot.png)
 
-## Build and run
+It explains things in plain words. No administrator rights, no network, no telemetry. It never asks you to close your apps.
 
-You need [Rust](https://rustup.rs) (1.96 or newer, with the default MSVC toolchain). No exe is included in this repository. In PowerShell, from the project folder:
+## Download
 
-```
-cargo build --release
-.\target\release\spacewise.exe
-```
+Get the Windows x64 zip from the [releases page](https://github.com/nightmoon1996/spacewise/releases), unzip it and run `spacewise.exe`. It is not code-signed, so Windows SmartScreen may warn. You can check the zip against `SHA256SUMS.txt` with `Get-FileHash <zip>`.
 
-If you have set `CARGO_TARGET_DIR`, the exe is under that folder instead of `target`.
-
-Optional arguments: `--scan C:\`, `--theme dark|light`, `--tab folders|grew`.
-
-`cargo test` runs the tests. They work in a throwaway fake PC under your temp folder. One test sends a few tiny files of its own to the real Recycle Bin.
-
-`cargo run --release --example scanbench -- C:\` times a read-only scan and prints totals per rule. With `--temp` it reports what the Temp rules would delete and keep, by reason and file type, without file names.
+**This is an early version** that has not yet cleaned real data, and some cleanup is permanent. Read [limits and warning](#limits-and-warning) first.
 
 ## What it does
 
@@ -33,7 +24,7 @@ Optional arguments: `--scan C:\`, `--theme dark|light`, `--tab folders|grew`.
 - **What grew**: compares with the previous scan of the same drive or folder. Snapshots are kept in `%LOCALAPPDATA%\Spacewise`.
 - Three groups: **Safe to delete** (circle), **Your call** (triangle), **Don't touch** (square). Anything unrecognised is "Unknown" under Your call.
 
-## How removal works
+## How it decides what is safe
 
 | Kind | What happens |
 |---|---|
@@ -69,7 +60,14 @@ The rules are in `src/userwork.rs`. What can still be lost: whatever is inside a
 
 The rules are one table in `src/rules.rs`. Protected places are enforced in `src/safety.rs` and `src/survey.rs` and re-checked just before deletion.
 
-## Known limits
+## Limits and warning
+
+- This is an early version. It has been tested on throwaway files, but it has not yet cleaned real data.
+- Some cleanup is permanent and cannot be undone (see [How removal works](#how-it-decides-what-is-safe)). Read the confirmation screen, and keep a backup of anything you cannot lose.
+- It comes with no warranty (see [LICENSE](LICENSE)).
+- Windows only.
+
+### Known limits
 
 - If Spacewise is killed in the instant between marking a file and taking the mark back, that one file is deleted. If Windows ever refused to take a mark back, Spacewise says so, deletes nothing else there, and that one file goes when Spacewise closes.
 - A file mapped after that check, before it is reached, is skipped, and the folder is then only partly removed. The result says where the rest is.
@@ -86,6 +84,27 @@ The rules are one table in `src/rules.rs`. Protected places are enforced in `src
 - Steam, Epic, Docker and WSL are recognised by folder layout and file names.
 - A scan is held in memory and is not updated live; scan again after changes.
 - A built exe is not code-signed, so Windows SmartScreen may warn if it is copied from elsewhere.
+
+## Build from source
+
+You need [Rust](https://rustup.rs) (1.96 or newer, with the default MSVC toolchain). In PowerShell, from the project folder:
+
+```
+cargo build --release
+.\target\release\spacewise.exe
+```
+
+If you have set `CARGO_TARGET_DIR`, the exe is under that folder instead of `target`.
+
+Optional arguments: `--scan C:\`, `--theme dark|light`, `--tab folders|grew`.
+
+`cargo test` runs the tests. They work in a throwaway fake PC under your temp folder. One test sends a few tiny files of its own to the real Recycle Bin.
+
+`cargo run --release --example scanbench -- C:\` times a read-only scan and prints totals per rule. With `--temp` it reports what the Temp rules would delete and keep, by reason and file type, without file names.
+
+## Contributing
+
+Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md); report security problems as described in [SECURITY.md](SECURITY.md).
 
 ## Licence
 

@@ -8,3 +8,6 @@
 snapshots/
 *.snapshot
 *.snap.json
+# the one screenshot that is committed
+*.png
+!docs/screenshot.png
