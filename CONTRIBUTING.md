@@ -12,13 +12,21 @@ cd spacewise
 cargo build --release
 ```
 
-These must pass before a pull request is merged. Run them yourself; the CI workflow is set up to run them on pull requests too.
+There are no automatic checks on this repository. Before you open a pull request, run these three on your own PC. All must pass:
 
 ```
 cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
 ```
+
+This script runs all three and stops at the first failure:
+
+```
+powershell -ExecutionPolicy Bypass -File scripts\check.ps1
+```
+
+Say in the pull request that they passed. The maintainer runs them again before merging.
 
 The tests build a fake PC in your temp folder. One test sends a few tiny files that it created itself to your real Recycle Bin.
 
