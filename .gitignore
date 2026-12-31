@@ -1,0 +1,10 @@
+/target/
+/dist/
+/screenshots/
+*.log
+*.exe
+*.pdb
+# local scan snapshots
+snapshots/
+*.snapshot
+*.snap.json
