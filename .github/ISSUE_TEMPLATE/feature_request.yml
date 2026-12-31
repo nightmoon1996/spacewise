@@ -1,0 +1,20 @@
+name: Feature or new cleanup rule
+description: Suggest a feature, or something Spacewise should recognise
+labels: [enhancement]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What would you like, and why?
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: For a cleanup rule, where is it?
+      description: Use a generic path such as %LOCALAPPDATA%\SomeApp\Cache. No personal names.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: For a cleanup rule, how can it be recognised safely?
+      description: Marker files, the program that owns it, and what happens after it is removed.
