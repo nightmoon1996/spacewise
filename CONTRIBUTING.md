@@ -12,7 +12,7 @@ cd spacewise
 cargo build --release
 ```
 
-These must pass before a pull request is merged. CI runs the same checks on every pull request.
+These must pass before a pull request is merged. Run them yourself; the CI workflow is set up to run them on pull requests too.
 
 ```
 cargo fmt --check

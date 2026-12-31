@@ -2,7 +2,6 @@
 
 See what is taking space on a Windows 11 PC, and remove only what you tick and confirm.
 
-[![CI](https://github.com/nightmoon1996/spacewise/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nightmoon1996/spacewise/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/nightmoon1996/spacewise?include_prereleases)](https://github.com/nightmoon1996/spacewise/releases)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 ![Platform: Windows 11](https://img.shields.io/badge/platform-Windows%2011-0078D4)
